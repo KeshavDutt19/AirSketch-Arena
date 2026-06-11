@@ -1,62 +1,177 @@
-<<<<<<< HEAD
-# AirSketch Arena
+# 🎨 AirSketch Arena
 
-A production-style real-time multiplayer drawing and guessing game inspired by Scribbl.io, built with React, Vite, TailwindCSS, Framer Motion, Express, Socket.IO, MongoDB, JWT auth, and MediaPipe hand tracking.
+A real-time multiplayer drawing and guessing game inspired by Scribbl.io, featuring AI-powered hand gesture drawing using MediaPipe.
 
-## Quick Start
+## 🚀 Features
 
-```bash
-npm install
-cp .env.example server/.env
-npm run dev
-```
+### Multiplayer Gameplay
 
-Client: `http://localhost:5173`  
-Server: `http://localhost:5000`
+* Create and join private rooms
+* Room invite codes
+* Host-controlled game sessions
+* Real-time player synchronization
+* Automatic round rotation
 
-## Project Structure
+### Drawing System
 
-- `client/` - React + Vite app, canvas renderer, lobby/game screens, MediaPipe air drawing.
-- `server/` - Express API, JWT auth, Socket.IO game server, MongoDB models.
-- `server/src/game/` - authoritative in-memory room state, scoring, timers, word selection.
-- `server/src/socket/` - socket authentication, room events, chat moderation, canvas sync.
-- `client/src/hooks/` - reusable socket, canvas, and hand tracking hooks.
-- `client/src/components/` - production UI pieces for lobby, game shell, tools, chat, leaderboard.
+* Smooth canvas drawing
+* Multiple brush colors
+* Eraser tool
+* Undo functionality
+* Clear canvas option
+* Real-time drawing synchronization
 
-## Multiplayer Sync
+### AI Hand Tracking
 
-The drawer emits compressed stroke deltas through Socket.IO. The server verifies turn ownership, applies rate limits, and relays drawing operations to room members. Chat guesses are sanitized and checked server-side against the secret word so clients never receive the full answer until the round ends.
+* Webcam-based air drawing
+* Pinch gesture to draw
+* Open hand to stop drawing
+* MediaPipe hand landmark tracking
+* Gesture-controlled interaction
 
-## Hand Tracking System
+### Game Features
 
-The client uses MediaPipe Tasks Vision `HandLandmarker` against webcam frames. The index fingertip is mapped into canvas coordinates. A pinch between thumb and index finger begins drawing, while an open hand stops it. Coordinates pass through exponential smoothing and a low-pass noise gate before being converted into regular canvas stroke deltas, so mouse and air drawing share the same multiplayer sync path.
+* Word guessing system
+* Live chat
+* Score tracking
+* Round timers
+* Leaderboard
+* Winner announcements
+* Rematch support
 
-## Deployment
+### User Experience
 
-1. Create a MongoDB Atlas database and copy the connection string.
-2. Deploy the backend to Render or Railway from the `server/` folder.
-3. Set backend env vars: `PORT`, `MONGO_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`.
-4. Deploy the frontend to Vercel or Netlify from the `client/` folder.
-5. Set frontend env var: `VITE_API_URL=https://your-backend.onrender.com`.
-6. Set `CLIENT_ORIGIN=https://your-frontend.vercel.app` on the backend.
+* Responsive design
+* Animated UI using Framer Motion
+* Mobile-friendly interface
+* Modern gaming dashboard
 
-Room invite links use `/room/:code`, for example:
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+
+* React.js
+* Vite
+* Tailwind CSS
+* Framer Motion
+* Socket.IO Client
+
+### Backend
+
+* Node.js
+* Express.js
+* Socket.IO
+
+### Database
+
+* MongoDB Atlas
+
+### Computer Vision
+
+* Google MediaPipe Hands
+
+### Deployment
+
+* Vercel
+* Render
+
+---
+
+## 📂 Project Structure
 
 ```text
-https://your-frontend.vercel.app/room/ABCD12
+client/
+├── src/
+├── components/
+├── hooks/
+
+server/
+├── src/
+├── socket/
+├── game/
+├── models/
 ```
 
-`vercel.json` and `netlify.toml` include SPA rewrites so invite links open the React app correctly.
+---
 
-## Commands
+## ⚡ Installation
 
 ```bash
+git clone <repository-url>
+cd AirSketch-Arena
+
 npm install
 npm run dev
-npm run build --workspace client
-npm run start --workspace server
 ```
-=======
-# AirSketch-Arena
-AirSketch Arena is a real-time multiplayer drawing &amp; guessing game inspired by Scribbl.io. Built with React, Node.js, Socket.IO, and MongoDB, it features live canvas sync, room invites, leaderboards, rematches, chat, random word categories, and AI-powered hand-tracking drawing.
->>>>>>> 3d1f131258be79a43ba03f657d28bd507896567f
+
+Frontend:
+
+```text
+http://localhost:5173
+```
+
+Backend:
+
+```text
+http://localhost:5000
+```
+
+---
+
+## 🔧 Environment Variables
+
+### Backend (.env)
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_ORIGIN=http://localhost:5173
+```
+
+### Frontend (.env)
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+---
+
+## 🧩 Challenges Solved
+
+* WebSocket deployment issues
+* MongoDB Atlas connection restrictions
+* Real-time state synchronization bugs
+* Username update flickering
+* Room creation failures
+* Hand-tracking latency optimization
+* Production environment configuration
+* Socket event mismatches
+
+---
+
+## 📚 Key Learnings
+
+* Full Stack Development
+* WebSocket Architecture
+* Real-Time Systems
+* Computer Vision Integration
+* Cloud Deployment
+* State Management
+* Debugging Production Applications
+
+---
+
+## 📸 Preview
+
+Add screenshots or a demo GIF here.
+
+---
+
+## 👨‍💻 Author
+
+Keshav Dutt
+
+B.Tech CSE-DS | Full Stack Developer | Data Science Enthusiast
