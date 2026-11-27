@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <img width="1857" height="958" alt="image" src="https://github.com/user-attachments/assets/68f7a80d-c672-49b8-b18a-eb12d6ce6fb5" />
 <img width="1859" height="960" alt="image" src="https://github.com/user-attachments/assets/4f2e5511-8997-4c95-a9f8-203399390749" />
 <img width="1843" height="963" alt="image" src="https://github.com/user-attachments/assets/bd12f5cf-8721-4fdf-a9ca-24696e1dd10a" />
@@ -184,3 +185,4 @@ Add screenshots or a demo GIF here.
 Keshav Dutt
 
 B.Tech CSE-DS | Full Stack Developer | Data Science Enthusiast
+
